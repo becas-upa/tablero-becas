@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tablero de Videos UPAEP</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo institucional difuminado */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('upaep.png') no-repeat center center;
+      background-size: 500px;
+      opacity: 0.06;
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    header {
+      width: 100%;
+      background: #ffffffdd;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header img {
+      height: 60px;
+      margin-right: 15px;
+    }
+
+    header h1 {
+      color: #b71c1c;
+      font-size: 26px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .video-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,0,0,0.25);
+    }
+
+    .thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .title {
+      padding: 12px;
+      font-weight: bold;
+      color: #b71c1c;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    #playerContainer {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 900px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      background: black;
+    }
+
+    #backButton {
+      background: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+
+    #backButton:hover {
+      background: #b71c1c;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 15px;
+      background: #fff;
+      color: #555;
+      font-size: 14px;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.98);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    @media (max-width: 600px) {
+      header img {
+        height: 45px;
+      }
+      header h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="upaep.png" alt="Logo UPAEP">
+    <h1>Videos Informativos UPAEP</h1>
+  </header>
+
+  <main>
+    <div class="grid" id="menuGrid">
+      <div class="video-card" onclick="abrirVideo('WbZmaBlC_2o', 'Programa Impulso Águila')">
+        <img class="thumb" src="https://img.youtube.com/vi/WbZmaBlC_2o/hqdefault.jpg" alt="Programa Impulso Águila">
+        <div class="title">Programa Impulso Águila</div>
+      </div>
+
+      <div class="video-card" onclick="abrirVideo('3zKffBk9RnI', 'Sorteo UPAEP')">
+        <img class="thumb" src="https://img.youtube.com/vi/3zKffBk9RnI/hqdefault.jpg" alt="Sorteo UPAEP">
+        <div class="title">Sorteo UPAEP</div>
+      </div>
+
+      <div class="video-card" onclick="abrirVideo('Xe6BIRavxVo', 'Beca Impulso UPAEP')">
+        <img class="thumb" src="https://img.youtube.com/vi/Xe6BIRavxVo/hqdefault.jpg" alt="Beca Impulso UPAEP">
+        <div class="title">Beca Impulso UPAEP</div>
+      </div>
+
+      <div class="video-card" onclick="abrirVideo('69QSyTR8ulE', 'Beca Espíritu Académico')">
+        <img class="thumb" src="https://img.youtube.com/vi/69QSyTR8ulE/hqdefault.jpg" alt="Beca Espíritu Académico">
+        <div class="title">Beca Espíritu Académico</div>
+      </div>
+
+      <div class="video-card" onclick="abrirVideo('EzJDUnqEikg', 'Beca Espíritu de Excelencia')">
+        <img class="thumb" src="https://img.youtube.com/vi/EzJDUnqEikg/hqdefault.jpg" alt="Beca Espíritu de Excelencia">
+        <div class="title">Beca Espíritu de Excelencia</div>
+      </div>
+
+      <div class="video-card" onclick="abrirVideo('ypT9Qf_YLbU', 'Beca Espíritu Transformador')">
+        <img class="thumb" src="https://img.youtube.com/vi/ypT9Qf_YLbU/hqdefault.jpg" alt="Beca Espíritu Transformador">
+        <div class="title">Beca Espíritu Transformador</div>
+      </div>
+    </div>
+
+    <div id="playerContainer">
+      <iframe id="videoFrame" allowfullscreen></iframe>
+      <button id="backButton" onclick="volverAlTablero()">⬅️ Regresar al Tablero</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Universidad Popular Autónoma del Estado de Puebla (UPAEP)
+  </footer>
+
+  <script>
+    async function verificarIncrustacion(videoId) {
+      try {
+        const response = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+        return response.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function abrirVideo(id, titulo) {
+      const puedeIncrustarse = await verificarIncrustacion(id);
+
+      if (puedeIncrustarse) {
+        document.getElementById('menuGrid').style.display = 'none';
+        const player = document.getElementById('videoFrame');
+        const playerContainer = document.getElementById('playerContainer');
+        playerContainer.style.display = 'flex';
+        player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+        document.title = titulo;
+      } else {
+        window.open(`https://www.youtube.com/watch?v=${id}`, '_blank');
+      }
+    }
+
+    function volverAlTablero() {
+      const player = document.getElementById('videoFrame');
+      player.src = '';
+      document.getElementById('playerContainer').style.display = 'none';
+      document.getElementById('menuGrid').style.display = 'grid';
+      document.title = 'Videos Informativos UPAEP';
+    }
+  </script>
+</body>
+</html>
+
+
